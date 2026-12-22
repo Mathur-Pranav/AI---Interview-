@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud DevOps Hub — AI Interview Practice Room</title>
+  <meta name="description" content="Practice real Multi-Cloud, DevOps, DevSecOps & AI mock interviews with adaptive follow-ups, Role Evidence Mapping, and an Answer Retry Lab. Built with Cloud DevOps Hub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Persistent Sticky Header -->
+  <header class="site-header">
+    <a href="#landing" class="brand" data-action="go-home" aria-label="Cloud DevOps Hub home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 18h11a4 4 0 0 0 .8-7.92A5.5 5.5 0 0 0 7.7 8.4 3.8 3.8 0 0 0 6.5 18Z" stroke="#ff7a33" />
+          <circle cx="9.5" cy="13.5" r="1.2" fill="#5ce6a0" />
+          <circle cx="14.5" cy="13.5" r="1.2" fill="#ff9900" />
+          <path d="M10.7 13.5h2.6" stroke="#ffffff" stroke-width="1.5" />
+        </svg>
+      </span>
+      <span class="brand-text">Cloud DevOps<em>Hub</em></span>
+    </a>
+
+    <div class="header-right">
+      <nav class="header-nav" aria-label="Quick navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#solution">Evidence Map</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-ext" href="https://www.clouddevopshub.com/" target="_blank" rel="noopener noreferrer">Courses &amp; Cohorts ↗</a>
+      </nav>
+      <div class="header-badge" title="Free community practice beta">
+        <span class="live-dot" aria-hidden="true"></span>
+        Free community beta
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ==================================================================
+         SCREEN 1: LANDING (12 Sections matching InterviewX architecture)
+         ================================================================== -->
+    <section id="landing-screen" class="screen active">
+      <!-- 1. Hero -->
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="mono-tag">$ cdh-interview --live</span>
+            YOUR PRIVATE PRACTICE ROOM
+          </span>
+          <h1>Walk into your next Cloud interview <span class="highlight">ready.</span></h1>
+          <p class="hero-lead">
+            Face an AI Cloud &amp; DevOps interviewer that follows up when your proof is weak, maps your AWS, Azure, GCP &amp; Kubernetes evidence to the job description, and lets you retry answers until they are MNC-ready.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="button primary large" data-action="go-register">Start free interview →</button>
+            <a class="button secondary large" href="https://www.clouddevopshub.com/s/pages/roadmap" target="_blank" rel="noopener noreferrer">View 40 LPA Roadmap ↗</a>
+          </div>
+          <div class="hero-micro">
+            <span>No password</span>·<span>20–30 minutes</span>·<span>Private by design</span>·<span>Powered by Cloud DevOps Hub</span>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item">
+              <strong>15</strong>
+              <span>tailored questions</span>
+            </div>
+            <div class="trust-item">
+              <strong>Live</strong>
+              <span>adaptive follow-ups</span>
+            </div>
+            <div class="trust-item">
+              <strong>1</strong>
+              <span>role evidence map</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-blob" aria-hidden="true"></div>
+          <div class="preview-card">
+            <div class="preview-top">
+              <span class="preview-status"><span class="live-dot red"></span> Practice session</span>
+              <span>Question 8 of 15</span>
+            </div>
+            <div class="preview-avatar-wrap">
+              <div class="preview-ring"></div>
+              <div class="preview-ring r2"></div>
+              <img class="avatar-img" src="./assets/aarav-ai-interviewer.jpg" alt="Aarav — Cloud DevOps Hub AI Interviewer" />
+            </div>
+            <div class="preview-question-role">Aarav · Kubernetes &amp; Production SRE</div>
+            <p class="preview-prompt">“A production deployment hits CrashLoopBackOff right after release. Walk me through how you triage it.”</p>
+            <div class="waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="preview-footer">
+              <strong><span class="live-dot"></span> Listening to your answer…</strong>
+              <span>01:18</span>
+            </div>
+          </div>
+          <div class="floating-score">
+            <small>Answer structure</small>
+            <div class="big">84</div>
+            <div class="trend">Strong progress ↑</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Dark Value Strip -->
+      <div class="value-strip">
+        <div class="value-strip-inner">
+          <div class="value-strip-title">Built for Cloud, DevOps &amp; AI engineers</div>
+          <div class="value-strip-list">
+            <span><i>✓</i> Panel-style follow-ups</span>
+            <span><i>✓</i> Role Evidence Map</span>
+            <span><i>✓</i> Answer Retry Lab</span>
+            <span><i>✓</i> Private progress memory</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Problem Bento Section -->
+      <div class="band surface visual-problem-section">
+        <div class="band-inner">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">WHY INTERVIEWS GO WRONG</span>
+              <h2>Your labs are good. Your answer just hides it.</h2>
+            </div>
+            <p>Three common signals quietly weaken otherwise strong Cloud &amp; DevOps candidates during MNC rounds.</p>
+          </div>
+
+          <div class="bento-grid">
+            <div class="bento-tile tile-pressure">
+              <div class="pressure-stage">
+                <div class="timer-orbit">00:08</div>
+                <div class="thought-stack">
+                  <div class="thought-pill">› kubectl describe pod api-7f8d</div>
+                  <div class="thought-pill warn">! wait—did I mention Terraform drift?</div>
+                  <div class="thought-pill err">✗ skipped the MTTR metric entirely</div>
+                </div>
+              </div>
+              <div>
+                <span class="eyebrow">UNDER PRESSURE</span>
+                <h3>Good troubleshooting becomes messy answers.</h3>
+              </div>
+            </div>
+
+            <div class="bento-tile tile-generic">
+              <div class="chip-cloud">
+                <span>“I know AWS &amp; Docker”</span>
+                <span>“I’m a quick learner”</span>
+                <span>“We built the pipeline”</span>
+                <span class="muted-chip">Sounds like everyone else</span>
+              </div>
+              <div>
+                <span class="eyebrow mint">TOO GENERIC</span>
+                <h3>Your real production evidence never gets heard.</h3>
+              </div>
+            </div>
+
+            <div class="bento-tile tile-structure">
+              <div class="bar-missing">
+                <div class="bar-row"><span>Problem</span><div class="bar-track"><div class="bar-fill" style="width: 78%"></div></div><span>✓</span></div>
+                <div class="bar-row"><span>Action</span><div class="bar-track"><div class="bar-fill orange" style="width: 54%"></div></div><span>~</span></div>
+                <div class="bar-row"><span>Impact</span><div class="bar-track"><div class="bar-fill missing" style="width: 40%"></div></div><span>?</span></div>
+              </div>
+              <div>
+                <span class="eyebrow" style="color: #0e7a45">NO STRUCTURE</span>
+                <h3>The measurable result gets lost before you reach it.</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Solution Showcase Card -->
+      <div class="band" id="solution">
+        <div class="band-inner">
+          <div class="solution-card">
+            <div class="report-visual-side">
+              <div class="mock-report-head">
+                <h3>Your assessment</h3>
+                <span class="status-pill">Role-ready</span>
+              </div>
+              <div class="mock-score-grid">
+                <div class="score-ring-box">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#eceae5" stroke-width="11"></circle>
+                    <circle cx="60" cy="60" r="50" fill="none" stroke="#f55200" stroke-width="11" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="69"></circle>
+                  </svg>
+                  <div class="center-text">
+                    <div class="score-num">78</div>
+                    <small>Overall</small>
+                  </div>
+                </div>
+                <div class="metric-bars">
+                  <div class="metric-bar-row"><span>Relevance</span><div class="bar-track"><div class="bar-fill" style="width: 86%"></div></div><b>86</b></div>
+                  <div class="metric-bar-row"><span>Structure</span><div class="bar-track"><div class="bar-fill orange" style="width: 71%"></div></div><b>71</b></div>
+                  <div class="metric-bar-row"><span>Clarity</span><div class="bar-track"><div class="bar-fill" style="width: 80%"></div></div><b>80</b></div>
+                  <div class="metric-bar-row"><span>Evidence</span><div class="bar-track"><div class="bar-fill orange" style="width: 74%"></div></div><b>74</b></div>
+                </div>
+              </div>
+              <div class="coach-callout">
+                <strong>↑ Next move:</strong> Add the measurable impact (before vs after deploy time) to your Jenkins &amp; Terraform CI/CD answer.
+              </div>
+            </div>
+
+            <div class="report-story-copy">
+              <span class="eyebrow mint">THE CLOUD DEVOPS HUB SOLUTION</span>
+              <h2>Practice. Diagnose. Improve.</h2>
+              <div class="solution-steps">
+                <div class="solution-step">
+                  <div class="step-num">01</div>
+                  <div>
+                    <h3>Face a thinking interviewer</h3>
+                    <p>Aarav asks adaptive follow-ups whenever your technical proof, ownership, or metrics are incomplete.</p>
+                  </div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">02</div>
+                  <div>
+                    <h3>See your Role Evidence Map</h3>
+                    <p>Know exactly what the AWS, Azure, GCP, K8s, or Terraform JD asks for—and what you actually proved.</p>
+                  </div>
+                </div>
+                <div class="solution-step">
+                  <div class="step-num">03</div>
+                  <div>
+                    <h3>Retry and compare</h3>
+                    <p>Rebuild your weakest answer in the Retry Lab and watch your competency score move immediately.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. How It Works -->
+      <div class="band surface" id="how-it-works">
+        <div class="band-inner">
+          <div class="section-head center">
+            <span class="eyebrow">HOW IT WORKS</span>
+            <h2>Three steps. One clearer interview strategy.</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="flow-card">
+              <span class="flow-card-num">STEP 01</span>
+              <div class="flow-illu">
+                <span class="doc-badge">CV</span>
+                <span style="color: var(--muted); font-weight: 800">+</span>
+                <span class="doc-badge accent">JD</span>
+              </div>
+              <h3>Add your context</h3>
+              <p>Paste your target Cloud/DevOps job description and résumé—or pick a quick Multi-Cloud preset.</p>
+            </div>
+
+            <div class="flow-card">
+              <span class="flow-card-num">STEP 02</span>
+              <div class="flow-illu">
+                <div class="mini-avatar">A</div>
+                <div class="waveform mint" style="margin: 0" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <h3>Face adaptive follow-ups</h3>
+              <p>Answer 15 tailored questions across 3 rounds while Aarav probes missing action verbs or metrics.</p>
+            </div>
+
+            <div class="flow-card">
+              <span class="flow-card-num">STEP 03</span>
+              <div class="flow-illu">
+                <div class="mini-ring"><span>78</span></div>
+                <span style="font-size: 24px; color: var(--emerald); font-weight: 800">↗</span>
+              </div>
+              <h3>Prove the improvement</h3>
+              <p>Inspect your Role Evidence Map, rewrite a weak answer in the Retry Lab, and compare both attempts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Experience Showcase -->
+      <div class="band" id="ai-demo">
+        <div class="band-inner experience-grid">
+          <div class="showcase-copy">
+            <span class="eyebrow">PRACTICE THE REAL MOMENT</span>
+            <h2>From “What do I say?” to a confident, evidence-led answer.</h2>
+            <div class="pill-steps">
+              <div class="pill-step"><b>1</b> Add JD + résumé (TXT or PDF)</div>
+              <div class="pill-step"><b>2</b> Speak or type to Aarav</div>
+              <div class="pill-step"><b>3</b> Improve with instant scoring &amp; Retry Lab</div>
+            </div>
+            <button type="button" class="button primary large" data-action="go-register">Try the experience →</button>
+          </div>
+
+          <div class="practice-stage">
+            <div class="stage-window">
+              <div class="stage-top">
+                <span>● Live mock interview</span>
+                <span>8 / 15 · Round 2</span>
+              </div>
+              <div class="stage-body">
+                <div class="stage-avatar">
+                  <img class="avatar-img" src="./assets/aarav-ai-interviewer.jpg" alt="Aarav live interview preview" />
+                </div>
+                <div class="stage-skill">INFRASTRUCTURE AS CODE</div>
+                <h4>“Walk me through how you handle Terraform remote state locking and drift in a multi-team AWS account.”</h4>
+                <div class="waveform" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <div class="float-ctx jd">JD: Terraform · EKS · DevSecOps</div>
+            <div class="float-ctx cv">CV: S3 + DynamoDB lock · 12 services</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Audience -->
+      <div class="band surface" id="who-its-for">
+        <div class="band-inner">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">WHO IT’S FOR</span>
+              <h2>Built for every stage of your Cloud career.</h2>
+            </div>
+            <p>Choose your target track. The interview engine reshapes all 15 questions around it.</p>
+          </div>
+
+          <div class="audience-grid">
+            <div class="audience-card" data-action="go-register">
+              <div class="audience-icon">🎓</div>
+              <h3>Freshers &amp; Students</h3>
+              <p>Turn Linux, Docker, AWS, and capstone projects into credible first-round placement answers.</p>
+              <span class="audience-link">First interview →</span>
+            </div>
+            <div class="audience-card" data-action="go-register">
+              <div class="audience-icon">🚀</div>
+              <h3>IT Professionals Switching</h3>
+              <p>Move out of support or low-package roles into structured Multi-Cloud, DevOps &amp; SRE interviews.</p>
+              <span class="audience-link">Career switch →</span>
+            </div>
+            <div class="audience-card" data-action="go-register">
+              <div class="audience-icon">↗</div>
+              <h3>Senior &amp; AI Engineers</h3>
+              <p>Stress-test DevSecOps, Multi-Cloud HA, FinOps, and AIOps trade-offs before high-LPA MNC panels.</p>
+              <span class="audience-link">Target 20–40+ LPA →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Why Dark Section -->
+      <div class="band dark why-section" id="why-cdh">
+        <div class="band-inner">
+          <div class="section-head center">
+            <span class="eyebrow mint">WHY CLOUD DEVOPS HUB</span>
+            <h2>Not a question bank. A practice system.</h2>
+          </div>
+
+          <div class="why-grid">
+            <div class="why-card">
+              <div class="why-icon">◎</div>
+              <h3>Adaptive</h3>
+              <p>Follow-ups trigger automatically on questions 6+ whenever your answer lacks depth, action verbs, or metrics.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon">◉</div>
+              <h3>Role-specific</h3>
+              <p>Every major AWS, Azure, GCP, K8s, CI/CD, and security JD requirement maps directly to your spoken proof.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon">◇</div>
+              <h3>Measurable</h3>
+              <p>Retry weak answers in the Answer Retry Lab and compare both attempts side by side against one rubric.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon">⌁</div>
+              <h3>Private memory</h3>
+              <p>Remembers only coaching gap tags between sessions—never your camera video, raw résumé, or transcripts.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. Social Proof / Community Metrics -->
+      <div class="band surface" id="social-proof">
+        <div class="band-inner">
+          <div class="proof-card">
+            <span class="proof-pill">Community Practice Beta · Cloud DevOps Hub</span>
+            <p class="proof-quote">“We’re not just an institute—we’re a community. Hear the answer the MNC interviewer hears before the real panel starts.”</p>
+            <div class="proof-metrics">
+              <div><div class="metric-num">15</div><span>personalised questions</span></div>
+              <div><div class="metric-num">4</div><span>scored competencies</span></div>
+              <div><div class="metric-num">3</div><span>adaptive probe slots</span></div>
+              <div><div class="metric-num">7</div><span>days of focused practice</span></div>
+            </div>
+            <p class="proof-note">
+              Looking for live mentorship, 55-day Multi-Cloud + DevOps with AI cohorts, and weekly MNC referrals? Explore
+              <a href="https://www.clouddevopshub.com/" target="_blank" rel="noopener noreferrer">clouddevopshub.com</a>
+              (44+ batches &amp; active WhatsApp community).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Cohorts, Community & Referrals Hub -->
+      <div class="band" id="community">
+        <div class="band-inner enterprise-grid">
+          <div class="hub-diagram" aria-label="Multi-Cloud and DevOps practice hub">
+            <svg class="hub-line" viewBox="0 0 420 310" fill="none">
+              <line x1="210" y1="155" x2="90" y2="55" stroke="#d8d4cd" stroke-width="2" stroke-dasharray="5 5" />
+              <line x1="210" y1="155" x2="330" y2="55" stroke="#d8d4cd" stroke-width="2" stroke-dasharray="5 5" />
+              <line x1="210" y1="155" x2="90" y2="255" stroke="#d8d4cd" stroke-width="2" stroke-dasharray="5 5" />
+              <line x1="210" y1="155" x2="330" y2="255" stroke="#d8d4cd" stroke-width="2" stroke-dasharray="5 5" />
+            </svg>
+            <div class="hub-center">CDH</div>
+            <div class="hub-node n1">AWS / GCP</div>
+            <div class="hub-node n2">Azure / AKS</div>
+            <div class="hub-node n3">K8s / CI-CD</div>
+            <div class="hub-node n4">DevSec / AI</div>
+          </div>
+
+          <div class="enterprise-copy">
+            <span class="eyebrow">ECOSYSTEM &amp; REFERRAL</span>
+            <h2>One practice layer. Backed by a real Multi-Cloud community.</h2>
+            <p>
+              Use this mock interview simulator alongside Cloud DevOps Hub’s live workshops, free cheatsheets, Lakshya cohorts, and weekly mock interview sessions.
+            </p>
+            <div class="tag-row">
+              <span class="tag-pill">AWS · Azure · GCP</span>
+              <span class="tag-pill">Kubernetes &amp; Terraform</span>
+              <span class="tag-pill">AIOps &amp; DevSecOps</span>
+              <span class="tag-pill">Weekly Mock Panels</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button type="button" class="button primary" data-action="go-register">Explore the free beta</button>
+              <a class="button secondary" href="https://chat.whatsapp.com/I6CDK66HRe20mgI2k9AtoV" target="_blank" rel="noopener noreferrer">Join WhatsApp Community ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. FAQ -->
+      <div class="band surface" id="faq">
+        <div class="band-inner">
+          <div class="section-head center">
+            <span class="eyebrow">FAQ</span>
+            <h2>Questions before you begin?</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Is the Cloud DevOps Hub interview simulator free?</summary>
+              <p>Yes. The community practice beta is completely free with no password or payment card required. You can run full 15-question simulations, get a Role Evidence Map, and retry weak answers immediately.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How does the adaptive follow-up logic work?</summary>
+              <p>Starting from question 6 onward (up to 3 follow-up probes per session), the engine checks whether your answer is under 70 words, missing a personal action verb, or missing a measurable outcome/metric. If so, Aarav asks a live follow-up just like a real technical interviewer.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are my questions tailored to my job description and résumé?</summary>
+              <p>Yes. Paste your JD and résumé (or upload a TXT/PDF résumé) during setup. Skills like AWS, Azure, GCP, Linux, Docker, Kubernetes, Terraform, CI/CD, Prometheus/Grafana, DevSecOps, and AIOps are extracted to tailor all 15 questions and build your Role Evidence Map.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is my camera video recorded or uploaded?</summary>
+              <p>No. The camera is strictly a private local preview inside your browser so you can practice eye contact and posture. You can also continue without a camera at any time.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Where can I get live mentorship, courses, and MNC referrals?</summary>
+              <p>Visit <a href="https://www.clouddevopshub.com/" target="_blank" rel="noopener noreferrer" style="color: var(--orange); font-weight: 600;">clouddevopshub.com</a> for live Multi-Cloud + DevOps with AI batches, free Docker/Terraform cheatsheets, success stories, and WhatsApp community support.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does this replace a real interviewer or hiring panel?</summary>
+              <p>No. It is an AI coaching and interview practice tool designed to sharpen your structure, evidence, and confidence—not an employment decision system.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. Final CTA & Footer -->
+      <div class="final-cta-wrap">
+        <div class="final-cta">
+          <span class="eyebrow mint">YOUR NEXT INTERVIEW STARTS HERE</span>
+          <h2>Do not let your first real answer be in the real interview.</h2>
+          <p>Practise your Cloud &amp; DevOps role, hear yourself explain production trade-offs, and walk away knowing exactly what to sharpen.</p>
+          <button type="button" class="button primary large" data-action="go-register">Start my free interview →</button>
+          <div class="cta-micro">No password · Private camera preview · Role Evidence Map &amp; Retry Lab</div>
+        </div>
+      </div>
+
+      <footer class="landing-footer">
+        <a href="#landing" class="brand" data-action="go-home">
+          <span class="brand-text">Cloud DevOps<em>Hub</em></span>
+        </a>
+        <div class="footer-links">
+          <a href="https://www.clouddevopshub.com/" target="_blank" rel="noopener noreferrer">Official Website</a>
+          <a href="https://www.clouddevopshub.com/s/store" target="_blank" rel="noopener noreferrer">Courses</a>
+          <a href="https://www.clouddevopshub.com/s/pages/roadmap" target="_blank" rel="noopener noreferrer">Roadmap</a>
+          <a href="https://www.clouddevopshub.com/s/pages/successstories" target="_blank" rel="noopener noreferrer">Success Stories</a>
+          <a href="https://www.youtube.com/@CloudDevOpsHub" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://www.linkedin.com/in/clouddevopshub/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:clouddevopshub@gmail.com">clouddevopshub@gmail.com</a>
+        </div>
+        <div>Practice feedback only—not an employment decision.</div>
+      </footer>
+    </section>
+
+    <!-- ==================================================================
+         SCREEN 2: REGISTRATION (No password required)
+         ================================================================== -->
+    <section id="registration-screen" class="screen">
+      <div class="app-page">
+        <button type="button" class="text-back" data-action="go-home">← Back to home</button>
+        <div style="height: 20px"></div>
+        <div class="reg-grid">
+          <div class="reg-info">
+            <span class="eyebrow">FREE COMMUNITY ACCESS</span>
+            <h2>A few details before we begin.</h2>
+            <p>Create your private Cloud DevOps Hub practice session. No password needed—just tell us your background so we calibrate the panel properly.</p>
+
+            <div class="check-list">
+              <div class="check-item">
+                <div class="check-badge">✓</div>
+                <div>
+                  <strong>No password required</strong>
+                  <span>Jump straight into interview setup in under 30 seconds.</span>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-badge">✓</div>
+                <div>
+                  <strong>Private by design</strong>
+                  <span>Camera stays local in your browser. Zero video recordings uploaded.</span>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-badge">✓</div>
+                <div>
+                  <strong>Built to improve</strong>
+                  <span>Remembers only coaching gap tags so every session builds on the last.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Create your practice session</h3>
+            <p class="panel-sub">Your report and Answer Retry Lab stay linked to this session.</p>
+
+            <form id="registration-form" novalidate>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="reg-name">Full name</label>
+                  <input id="reg-name" name="name" type="text" placeholder="e.g. Rohan Sharma" required />
+                </div>
+                <div class="field">
+                  <label for="reg-email">Email address</label>
+                  <input id="reg-email" name="email" type="email" placeholder="rohan@example.com" required />
+                </div>
+                <div class="field">
+                  <label for="reg-mobile">Mobile number</label>
+                  <input id="reg-mobile" name="mobile" type="tel" placeholder="+91 98765 43210" required />
+                </div>
+                <div class="field">
+                  <label for="reg-qual">Highest qualification</label>
+                  <select id="reg-qual" name="qualification" required>
+                    <option value="">Select qualification</option>
+                    <option>12th / Higher Secondary</option>
+                    <option>Diploma</option>
+                    <option>Bachelor's degree</option>
+                    <option>Master's degree</option>
+                    <option>Doctorate / PhD</option>
+                    <option>Professional qualification</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="reg-exp">Years of experience</label>
+                  <select id="reg-exp" name="experience" required>
+                    <option value="">Select experience</option>
+                    <option>Student / No experience</option>
+                    <option>0–1 year</option>
+                    <option>1–3 years</option>
+                    <option>3–5 years</option>
+                    <option>5–8 years</option>
+                    <option>8–10 years</option>
+                    <option>10+ years</option>
+                  </select>
+                </div>
+
+                <div class="field full hp-field" aria-hidden="true">
+                  <label for="registration-website">Website</label>
+                  <input id="registration-website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="field full">
+                  <label class="consent-row">
+                    <input id="reg-consent" type="checkbox" required />
+                    <span>I understand this is an AI mock interview practice tool for coaching feedback only (not an employment decision), and my camera remains a private local preview.</span>
+                  </label>
+                </div>
+
+                <div class="field full">
+                  <div id="reg-error" class="form-error" role="alert"></div>
+                </div>
+
+                <div class="field full">
+                  <button type="submit" id="reg-submit" class="button primary large full">Continue to interview setup →</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SCREEN 3: INTERVIEW SETUP (Role, JD, Résumé / PDF Upload)
+         ================================================================== -->
+    <section id="setup-screen" class="screen">
+      <div class="app-page">
+        <div class="step-progress">
+          <span class="step-pill done">1. Profile</span>
+          <span class="step-pill active">2. Role &amp; Context</span>
+          <span class="step-pill">3. Device Check</span>
+          <span class="step-pill">4. Mock Interview</span>
+          <span class="step-pill">5. Report</span>
+        </div>
+
+        <div class="panel-card">
+          <h3>Tailor your 15-question Cloud &amp; DevOps panel</h3>
+          <p class="panel-sub">Load a quick Cloud DevOps Hub preset or paste your own job description and résumé (minimum 50 characters each).</p>
+
+          <div class="preset-row" aria-label="Quick role presets">
+            <button type="button" class="preset-chip" data-preset="Multi-Cloud DevOps Engineer">⚡ Multi-Cloud DevOps</button>
+            <button type="button" class="preset-chip" data-preset="AWS DevSecOps & SRE">🛡 AWS DevSecOps &amp; SRE</button>
+            <button type="button" class="preset-chip" data-preset="Junior Cloud / DevOps Engineer">🎓 Junior Cloud / Fresher</button>
+            <button type="button" class="preset-chip" data-preset="AIOps / Platform Engineer">🤖 Platform + AIOps</button>
+          </div>
+
+          <form id="setup-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="setup-role">Target role</label>
+                <input id="setup-role" type="text" placeholder="e.g. Multi-Cloud DevOps Engineer" required />
+              </div>
+              <div class="field">
+                <label for="setup-level">Experience level</label>
+                <select id="setup-level">
+                  <option>Fresher / 0–1 year</option>
+                  <option selected>2–4 years</option>
+                  <option>3–5 years</option>
+                  <option>5–8 years</option>
+                  <option>8+ years / Architect</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="setup-type">Interview focus</label>
+                <select id="setup-type">
+                  <option>Technical + System Design</option>
+                  <option>Production Troubleshooting</option>
+                  <option>Placement &amp; Foundation</option>
+                  <option>Architecture &amp; AI Automation</option>
+                  <option>Managerial + Ownership</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="setup-jd">
+                  <span>Job description</span>
+                  <small id="jd-count">0 / 50 min chars</small>
+                </label>
+                <textarea id="setup-jd" placeholder="Paste the job description (AWS, Azure, GCP, Kubernetes, Terraform, CI/CD, Prometheus, DevSecOps...)" required></textarea>
+              </div>
+              <div class="field full">
+                <label for="setup-resume">
+                  <span>Your résumé text</span>
+                  <small id="resume-count">0 / 50 min chars</small>
+                </label>
+                <div class="upload-row">
+                  <span>Upload a <strong>.txt</strong> or <strong>.pdf</strong> résumé (max 5 MB) or paste directly below.</span>
+                  <label class="button secondary small" style="cursor: pointer; margin: 0;">
+                    Upload file
+                    <input id="resume-file" type="file" accept=".txt,.md,.pdf" hidden />
+                  </label>
+                </div>
+                <textarea id="setup-resume" placeholder="Paste your résumé summary, skills, and project bullets..." required></textarea>
+              </div>
+
+              <div class="field full">
+                <div id="setup-error" class="form-error" role="alert"></div>
+              </div>
+
+              <div class="field full" style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+                <button type="button" class="button secondary" data-action="go-register">← Back</button>
+                <button type="submit" class="button primary large">Continue to device check →</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SCREEN 4: DEVICE & VOICE CHECK
+         ================================================================== -->
+    <section id="device-screen" class="screen">
+      <div class="app-page">
+        <div class="step-progress">
+          <span class="step-pill done">1. Profile</span>
+          <span class="step-pill done">2. Role &amp; Context</span>
+          <span class="step-pill active">3. Device Check</span>
+          <span class="step-pill">4. Mock Interview</span>
+          <span class="step-pill">5. Report</span>
+        </div>
+
+        <div class="device-grid">
+          <div class="panel-card">
+            <h3>Private camera &amp; microphone check</h3>
+            <p class="panel-sub">Your video is strictly a local mirror preview and is never uploaded or recorded.</p>
+            <div class="camera-box">
+              <video id="device-video" autoplay muted playsinline style="display: none;"></video>
+              <div id="camera-placeholder" class="camera-placeholder">
+                <strong>Camera preview is off</strong>
+                <span>Click “Enable camera &amp; mic” to test, or continue without camera.</span>
+              </div>
+              <span class="camera-label" id="camera-status-label">Local preview · Not recorded</span>
+            </div>
+            <div class="mic-meter" aria-label="Microphone input level">
+              <div id="mic-meter-fill" class="mic-meter-fill"></div>
+            </div>
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="button" id="enable-devices-btn" class="button secondary">Enable camera &amp; mic</button>
+              <button type="button" id="skip-camera-btn" class="button secondary">Continue without camera</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Choose Aarav’s voice</h3>
+            <p class="panel-sub">Pick your preferred accent for spoken interview prompts. Browser TTS automatically falls back if no neural voice endpoint is configured.</p>
+            <div class="field">
+              <label for="voice-select">Interviewer voice</label>
+              <select id="voice-select">
+                <option value="indian">Aarav · Indian English</option>
+                <option value="american">Aarav · American English</option>
+              </select>
+            </div>
+            <button type="button" id="preview-voice-btn" class="button secondary" style="margin-top: 12px;">🔊 Preview voice</button>
+
+            <div class="coach-callout" style="margin-top: 22px;">
+              <strong>Ready for 15 questions?</strong><br />
+              Round 1: Foundations &amp; project walkthrough (Q1–5)<br />
+              Round 2: Deep technical &amp; adaptive probes (Q6–10)<br />
+              Round 3: Troubleshooting, gaps &amp; ownership (Q11–15)
+            </div>
+
+            <button type="button" id="start-interview-btn" class="button primary large full" style="margin-top: 22px;">Start mock interview →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SCREEN 5: LOADING / QUESTION GENERATION
+         ================================================================== -->
+    <section id="loading-screen" class="screen">
+      <div class="loading-wrap">
+        <div class="loading-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <span class="eyebrow">PREPARING YOUR PANEL</span>
+          <h2 style="margin-top: 8px; font-size: 28px; font-weight: 800;">Building your tailored interview…</h2>
+          <p style="margin-top: 8px; font-size: 14.5px; color: var(--muted);">Mapping your Cloud &amp; DevOps skills against the job description and activating adaptive follow-ups.</p>
+          <div class="loading-steps" id="loading-steps">
+            <div id="ls-1">› Extracting JD requirements (AWS/Azure/GCP/K8s/IaC)…</div>
+            <div id="ls-2">› Cross-checking résumé proof &amp; priority gaps…</div>
+            <div id="ls-3">› Generating 15 questions across 3 rounds…</div>
+            <div id="ls-4">› Initializing private coaching memory…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SCREEN 6: LIVE MOCK INTERVIEW
+         ================================================================== -->
+    <section id="interview-screen" class="screen">
+      <div class="interview-shell">
+        <div class="offline-banner" id="offline-banner">You appear to be offline. Draft answers are saved locally and the session will continue smoothly.</div>
+
+        <div class="interview-topbar">
+          <div class="round-progress">
+            <span class="round-pill" id="round-label">Round 1 · Q1 / 15</span>
+            <span class="probe-badge" id="probe-badge">⚡ Adaptive Follow-up</span>
+            <span id="memory-chip" style="font-size: 12.5px; color: var(--muted);"></span>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span class="mono-tag" id="timer-display">00:00</span>
+            <button type="button" class="button danger small" id="exit-interview-btn">Exit</button>
+          </div>
+        </div>
+
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="interview-progress-fill"></div>
+        </div>
+
+        <div class="interview-grid">
+          <!-- Left: AI Interviewer Stage -->
+          <div class="interviewer-stage">
+            <div class="interviewer-state-row">
+              <span><strong style="color: #fff">Aarav</strong> · Cloud DevOps Hub AI</span>
+              <span id="avatar-state-label">Ready</span>
+            </div>
+
+            <div class="avatar-stage-wrap" id="avatar-stage-wrap" data-state="ready">
+              <div class="state-ring"></div>
+              <img class="avatar-img" src="./assets/aarav-ai-interviewer.jpg" alt="Aarav AI Interviewer" />
+            </div>
+
+            <div class="question-meta" id="question-skill">Role Fit &amp; Experience</div>
+            <h2 class="live-question" id="live-question-text">Loading question…</h2>
+
+            <div class="waveform" id="stage-waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="stage-controls">
+              <button type="button" class="button dark-ghost small" id="replay-btn">🔊 Replay question</button>
+              <button type="button" class="button dark-ghost small" id="hint-btn">💡 Structure hint</button>
+            </div>
+
+            <div class="hint-box" id="hint-box"></div>
+
+            <div class="pip-camera" id="pip-camera-wrap">
+              <video id="pip-video" autoplay muted playsinline style="display: none;"></video>
+              <span id="pip-placeholder" style="font-size: 12.5px; color: #9aa3b5;">Camera preview off (audio/text mode active)</span>
+            </div>
+          </div>
+
+          <!-- Right: Live Answer Panel -->
+          <div class="answer-panel">
+            <div class="answer-head">
+              <h3>Your answer</h3>
+              <span class="word-pill" id="word-count-pill">0 words (aim 70+)</span>
+            </div>
+
+            <textarea id="answer-input" placeholder="Click 'Start speaking' to dictate or type your answer directly here. Include what you personally built, the exact tools/commands, and a measurable outcome (e.g., MTTR, deploy time, uptime %, cost saved)…"></textarea>
+
+            <div class="signal-strip" aria-label="Live evidence signals">
+              <span class="signal-chip" id="sig-words">70+ words</span>
+              <span class="signal-chip" id="sig-action">Action verb</span>
+              <span class="signal-chip" id="sig-metric">Metric / outcome</span>
+              <span class="signal-chip" id="sig-structure">STAR flow</span>
+            </div>
+
+            <div class="mic-status" id="mic-status">Tip: Live voice dictation works in Chrome/Edge. Typing and editing are always available.</div>
+
+            <div class="answer-actions">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                <button type="button" class="button secondary" id="speak-toggle-btn">🎙 Start speaking</button>
+                <button type="button" class="button secondary" id="skip-btn">Skip question</button>
+              </div>
+              <button type="button" class="button primary" id="submit-answer-btn">Submit answer →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SCREEN 7: COACHING REPORT & ANSWER RETRY LAB
+         ================================================================== -->
+    <section id="results-screen" class="screen">
+      <div class="report-shell">
+        <div class="report-header-bar">
+          <div>
+            <span class="eyebrow">SESSION COMPLETE · COACHING REPORT</span>
+            <h1 id="report-title">Your Cloud &amp; DevOps Readiness</h1>
+          </div>
+          <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="button secondary" id="print-report-btn">🖨 Print report</button>
+            <button type="button" class="button primary" data-action="restart-new">Start new interview →</button>
+          </div>
+        </div>
+
+        <div id="report-memory-banner" class="memory-banner"></div>
+
+        <!-- Score Hero + Risk / Donuts -->
+        <div class="report-hero-grid">
+          <div class="report-summary-card">
+            <div class="big-ring-box">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="11"></circle>
+                <circle id="overall-ring-arc" cx="60" cy="60" r="50" fill="none" stroke="#ff6a1f" stroke-width="11" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"></circle>
+              </svg>
+              <div class="center-text">
+                <div class="score-num" id="overall-score-num">0</div>
+                <small>Overall / 100</small>
+              </div>
+            </div>
+            <div class="verdict-copy">
+              <span class="status-pill orange" id="readiness-pill">Role Readiness: 0%</span>
+              <h2 id="verdict-heading">—</h2>
+              <p id="verdict-sub">Based on Relevance, Structure, Clarity, and measurable technical Evidence across your full panel.</p>
+            </div>
+          </div>
+
+          <div class="risk-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <strong style="font-family: var(--font-display); font-size: 16px;">Diagnostic Signals</strong>
+              <span class="status-pill" id="risk-pill">Recruiter Risk: Medium</span>
+            </div>
+            <div class="donut-grid" id="diagnostic-donuts"></div>
+            <div>
+              <div class="quality-stack" id="quality-stack"></div>
+              <div class="quality-legend" id="quality-legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Axis Radar + Strengths/Improvements -->
+        <div class="report-2col">
+          <div class="panel-card">
+            <h3>Competency Radar</h3>
+            <p class="panel-sub">Your 4 scored interview pillars mapped against an MNC-ready target.</p>
+            <div class="radar-wrap">
+              <div id="radar-chart-slot"></div>
+              <div class="metric-bars" id="competency-bars"></div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Top 3 Strengths &amp; Priorities</h3>
+            <p class="panel-sub">Focus on your highest-leverage gap before your next live panel.</p>
+            <strong style="font-size: 13px; color: #0e7a45; text-transform: uppercase; letter-spacing: 0.06em;">Strengths</strong>
+            <ul class="bullet-list" id="strengths-list"></ul>
+            <div style="height: 16px"></div>
+            <strong style="font-size: 13px; color: var(--orange-dark); text-transform: uppercase; letter-spacing: 0.06em;">Priority Improvements</strong>
+            <ul class="bullet-list" id="improvements-list"></ul>
+          </div>
+        </div>
+
+        <!-- Role Evidence Map -->
+        <div class="panel-card">
+          <span class="eyebrow">ROLE EVIDENCE MAP</span>
+          <h3 style="margin-top: 6px;">What the JD needs vs. what you proved</h3>
+          <p class="panel-sub" style="margin-bottom: 6px;">Shows every key Cloud/DevOps requirement, its hiring importance, and your exact next move.</p>
+          <div class="evidence-grid" id="evidence-map-grid"></div>
+        </div>
+
+        <!-- Answer Retry Lab -->
+        <div class="panel-card retry-card no-print">
+          <span class="eyebrow">ANSWER RETRY LAB</span>
+          <h3 style="margin-top: 6px;">Rebuild your weakest answer and compare</h3>
+          <p class="panel-sub" id="retry-question-label">Loading weakest question…</p>
+          <div class="field">
+            <label for="retry-answer-input">
+              <span>Rewrite with Problem → Action → Metric</span>
+              <small id="retry-original-score">Original: 0/100</small>
+            </label>
+            <textarea id="retry-answer-input" placeholder="Try adding 'I built/configured/troubleshot...', the exact tool/command, one trade-off, and a before-vs-after number (e.g., cut deploy time from 45m to 8m)."></textarea>
+          </div>
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+            <button type="button" class="button primary" id="compare-retry-btn">Compare again →</button>
+            <select id="retry-select" class="button secondary small" aria-label="Select question to retry"></select>
+          </div>
+          <div class="retry-result" id="retry-result-box">
+            <div class="delta-row">
+              <span class="delta-badge" id="retry-delta-badge">+0 pts</span>
+              <span id="retry-before-after" style="font-weight: 700; color: var(--obsidian);"></span>
+            </div>
+            <p id="retry-verdict" style="font-weight: 600; color: #0e7a45; margin-bottom: 6px;"></p>
+            <p id="retry-feedback" style="font-size: 13.5px; color: var(--ink);"></p>
+            <ul class="bullet-list" id="retry-improved-list" style="margin-top: 8px;"></ul>
+          </div>
+        </div>
+
+        <!-- 7-Day Plan -->
+        <div class="panel-card">
+          <span class="eyebrow">7-DAY ACTION PLAN</span>
+          <h3 style="margin-top: 6px;">Your focused sprint before the real interview</h3>
+          <div class="plan-grid" id="seven-day-plan"></div>
+        </div>
+
+        <!-- Question-by-Question Accordion -->
+        <div class="panel-card">
+          <h3>Question-by-Question Coaching Breakdown</h3>
+          <p class="panel-sub" style="margin-bottom: 6px;">Expand any prompt to inspect your score, missing signals, coach feedback, and stronger approach.</p>
+          <div class="qa-accordion" id="qa-accordion"></div>
+        </div>
+
+        <!-- Cloud DevOps Hub Referral Strip -->
+        <div class="cdh-referral-strip no-print">
+          <div>
+            <h3>Want live mock interviews, 8+ real projects &amp; weekly MNC referrals?</h3>
+            <p>Join Vikas Ratnawat &amp; the Cloud DevOps Hub community (AWS, Azure, GCP, DevSecOps &amp; AI).</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="button emerald" href="https://chat.whatsapp.com/I6CDK66HRe20mgI2k9AtoV" target="_blank" rel="noopener noreferrer">Join WhatsApp Community ↗</a>
+            <a class="button dark-ghost" href="https://www.clouddevopshub.com/" target="_blank" rel="noopener noreferrer">Explore Courses ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Exit Confirmation Modal -->
+  <div class="modal-backdrop" id="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+    <div class="modal-card">
+      <h3 id="exit-title">End this practice session?</h3>
+      <p>You can jump straight to your coaching report for the questions answered so far, or discard and return home.</p>
+      <div class="modal-actions">
+        <button type="button" class="button secondary" id="exit-cancel-btn">Keep practicing</button>
+        <button type="button" class="button danger" id="exit-home-btn">Discard</button>
+        <button type="button" class="button primary" id="exit-finish-btn">Generate report</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
