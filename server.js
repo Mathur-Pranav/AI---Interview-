@@ -141,7 +141,7 @@ async function handleApi(req, res, pathname) {
 
     if (action === "questions" && GEMINI_API_KEY) {
       const prompt = [
-        "You are Aarav, a senior Cloud & DevOps technical interviewer at Cloud DevOps Hub.",
+        "You are Riya, a senior Cloud & DevOps technical interviewer at Cloud DevOps Hub.",
         "Return strict JSON with keys: openingMessage (string), questions (array of 15 objects with id, coreIndex, number, round (1-3), skill, text, hint, isProbe:false).",
         `Role: ${body.setup?.role || "Cloud & DevOps Engineer"}`,
         `Experience: ${body.setup?.experience || "2-4 years"}`,
