@@ -2985,49 +2985,7 @@ img {
   }
 }
 
-/* ==========================================================================
-   VISUAL UPGRADE (design only, added at the end)
-   ========================================================================== */
-.hero-title span { display: inline; }
-.hero-title .word { display: inline-block; }
-.hero-title .small,
-.hero-title .big { font-size: clamp(1.2rem, 3vw, 2.5rem); }
 
-.hero-title .big,
-.hero-title .word,
-.hero-copy h1 .highlight {
-  background: linear-gradient(90deg, var(--orange), var(--amber), var(--emerald), var(--orange));
-  background-size: 300%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: heroShine 6s linear infinite;
-}
-.hero-copy h1 .highlight::after { display: none; }
-@keyframes heroShine { to { background-position: 300%; } }
-
-.hero {
-  background:
-    radial-gradient(circle at 10% 20%, rgba(245, 82, 0, 0.07), transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(24, 184, 106, 0.07), transparent 40%);
-}
-
-.bento-tile, .flow-card, .why-card, .evidence-card, .pill-step {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-.bento-tile:hover, .flow-card:hover, .why-card:hover, .evidence-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow);
-  border-color: var(--orange-bright);
-}
-.pill-step:hover { transform: translateX(6px); border-color: var(--orange-mid); }
-
-.preview-card { transition: transform 0.3s ease; }
-.preview-card:hover { transform: rotate(0) translateY(-6px); }
-
-.button.primary:hover:not(:disabled) { filter: brightness(1.08); }
-.button:focus-visible { outline: 3px solid var(--orange-bright); outline-offset: 3px; }
-::selection { background: var(--orange-mid); color: var(--obsidian); }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-title .big, .hero-title .word, .hero-copy h1 .highlight { animation: none; }
