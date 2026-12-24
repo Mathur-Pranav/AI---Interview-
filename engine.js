@@ -190,6 +190,32 @@
       finops: `Your monthly cloud bill jumped 38% unexpectedly. Walk me through how you isolate the root cause and lock in recurring cost guardrails.`
     };
 
+    // Match question difficulty to the selected experience level
+    const level = /fresher/i.test(experience || "") ? "junior" : /^(5|8)/.test(experience || "") ? "senior" : "mid";
+    if (level === "junior") {
+      Object.assign(qByKey, {
+        aws: "What are EC2, S3, IAM and VPC? Which of them have you practised, and what did you build?",
+        azure: "What is Azure DevOps? Explain the stages of a simple pipeline.",
+        gcp: "Name three GCP services you know and explain when you would use each.",
+        linux: "Which Linux commands do you use to check files, processes, disk space and logs?",
+        docker: "What is the difference between a Docker image and a container? How would you write a simple Dockerfile?",
+        kubernetes: "What are a Pod, a Deployment and a Service in Kubernetes?",
+        terraform: "What is Infrastructure as Code? What do terraform init, plan and apply do?",
+        ansible: "What is an Ansible playbook, and what does idempotent mean?",
+        cicd: "What is CI/CD? Describe a simple pipeline you have built or practised.",
+        git: "What is the difference between git merge and git rebase? How do you resolve a conflict?",
+        observability: "What is monitoring? Which basic metrics would you watch on a server?",
+        devsecops: "Why should passwords never be stored in code? How would you keep them safe?",
+        aiops: "Have you written a Python or shell script to automate a task? Explain it.",
+        networking: "What happens when you type a website address in a browser? Explain DNS and HTTPS.",
+        finops: "How would you avoid unexpected charges on a cloud practice account?"
+      });
+    } else if (level === "senior") {
+      Object.keys(qByKey).forEach((k) => {
+        qByKey[k] += " Also explain the design trade-offs and how you would set this standard across several teams.";
+      });
+    }
+
     const selected = [];
     const pushUnique = (obj) => {
       if (selected.length >= 15) return;
@@ -300,13 +326,26 @@
       });
     }
 
+    const levelText = {
+      junior: {
+        "Incident Response & Post-Mortem": "Tell me about an error you faced in a lab or college project. How did you find and fix it?",
+        "Security & Reliability Trade-off": "If a teammate asked you to skip testing to finish faster, what would you do?",
+        "Automation & Scale": "What small task have you automated, or would like to automate, with a script?"
+      },
+      senior: {
+        "Incident Response & Post-Mortem": "Describe a major production incident you led. How did you coordinate teams and prevent it from happening again?",
+        "Security & Reliability Trade-off": "How have you balanced delivery speed against security and reliability across teams?",
+        "Automation & Scale": "Which platform or automation strategy have you led, and what business impact did it have?"
+      }
+    };
+
     const questions = selected.slice(0, 15).map((q, idx) => ({
       id: `q-${idx + 1}`,
       coreIndex: idx,
       number: idx + 1,
       round: idx < 5 ? 1 : idx < 10 ? 2 : 3,
       skill: q.skill,
-      text: q.text,
+      text: (levelText[level] && levelText[level][q.skill]) || q.text,
       hint: q.hint,
       isProbe: false
     }));
