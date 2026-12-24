@@ -238,6 +238,19 @@
       hint: "Use STAR: Situation (scale/pain), Task (your ownership), Action (tools & architecture), Result (measurable before-vs-after)."
     });
 
+    // Questions taken from the candidate's own résumé lines
+    String(resume || "")
+      .split(/\n|•|(?<=\.)\s+/)
+      .map((l) => l.trim())
+      .filter((l) => l.length > 30 && /\b(built|deployed|automated|managed|designed|implemented|migrated|created|configured|reduced|developed)\b/i.test(l))
+      .slice(0, 3)
+      .forEach((line, n) => pushUnique({
+        round: 1,
+        skill: `Your résumé ${n + 1}`,
+        text: `Your résumé says: “${line.slice(0, 160)}”. Explain what you did, which tools you used and what the result was.`,
+        hint: "Explain your own part, the tools and a measurable result."
+      }));
+
     for (const s of topSkills.slice(0, 3)) {
       pushUnique({
         round: 1,
