@@ -312,7 +312,7 @@
     }));
 
     return {
-      openingMessage: `Welcome to Cloud DevOps Hub Practice Room. I'm Aarav, your AI technical interviewer. I've mapped ${topSkills.length} key skills from your ${roleLabel} job description against your résumé and prepared 15 tailored questions across 3 rounds. When an answer lacks concrete action or metrics, I'll ask a quick follow-up—just like a real hiring panel.`,
+      openingMessage: `Welcome to Cloud DevOps Hub Practice Room. I'm Riya, your AI technical interviewer. I've mapped ${topSkills.length} key skills from your ${roleLabel} job description against your résumé and prepared 15 tailored questions across 3 rounds. When an answer lacks concrete action or metrics, I'll ask a quick follow-up—just like a real hiring panel.`,
       questions,
       memoryUsed: !!(mem && mem.sessions > 0),
       memoryNote: mem && mem.sessions > 0
