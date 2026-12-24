@@ -1,0 +1,23 @@
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var d = JSON.parse(e.postData.contents);
+    var keys = ['sessionId','name','email','mobile','whatsapp','linkedin','qualification','experience','role','status','score'];
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    if (sh.getLastRow() === 0) sh.appendRow(['First visit','Last update'].concat(keys));
+    var ids = sh.getRange(1, 3, sh.getLastRow(), 1).getValues().map(function (r) { return String(r[0]); });
+    var row = ids.indexOf(String(d.sessionId)) + 1;
+    var old = row ? sh.getRange(row, 1, 1, keys.length + 2).getValues()[0] : [];
+    var values = [old[0] || new Date(), new Date()].concat(keys.map(function (k, i) {
+      var v = d[k] === undefined ? (old[i + 2] === undefined ? '' : old[i + 2]) : d[k];
+      v = String(v).slice(0, 300);
+      return /^[=+\-@]/.test(v) ? "'" + v : v;
+    }));
+    if (row) sh.getRange(row, 1, 1, values.length).setValues([values]);
+    else sh.appendRow(values);
+    return ContentService.createTextOutput('ok');
+  } finally {
+    lock.releaseLock();
+  }
+}
