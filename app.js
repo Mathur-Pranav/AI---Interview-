@@ -173,11 +173,6 @@
       if (onEnd) onEnd();
       return;
     }
-  function speakText(text, onEnd) {
-    if (!text || !("speechSynthesis" in window)) {
-      if (onEnd) onEnd();
-      return;
-    }
     stopSpeaking();
     const utter = new SpeechSynthesisUtterance(text);
     const voice = pickBrowserVoice();
