@@ -155,17 +155,18 @@
     }
   }
 
-  function pickBrowserVoice() {
+    function pickBrowserVoice() {
     if (!("speechSynthesis" in window)) return null;
     const voices = window.speechSynthesis.getVoices() || [];
-    if (state.voiceAccent === "indian") {
-      return (
-        voices.find((v) => /en-IN/i.test(v.lang)) ||
-        voices.find((v) => /india|rishi|heera|veena/i.test(v.name)) ||
-        voices.find((v) => /en/i.test(v.lang)) ||
-        null
-      );
-    }
+    const lang = state.voiceAccent === "indian" ? /en[-_]IN/i : /en[-_]US/i;
+    const female = /female|heera|neerja|veena|zira|samantha|aria|jenny/i;
+    return (
+      voices.find((v) => lang.test(v.lang) && female.test(v.name)) ||
+      voices.find((v) => /^en/i.test(v.lang) && female.test(v.name)) ||
+      voices.find((v) => lang.test(v.lang)) ||
+      null
+    );
+  }
     return (
       voices.find((v) => /en-US/i.test(v.lang)) ||
       voices.find((v) => /en/i.test(v.lang)) ||
