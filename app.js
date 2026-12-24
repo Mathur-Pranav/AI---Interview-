@@ -167,12 +167,12 @@
       null
     );
   }
-    return (
-      voices.find((v) => /en-US/i.test(v.lang)) ||
-      voices.find((v) => /en/i.test(v.lang)) ||
-      null
-    );
-  }
+  
+  function speakText(text, onEnd) {
+    if (!text || !("speechSynthesis" in window)) {
+      if (onEnd) onEnd();
+      return;
+    }
   function speakText(text, onEnd) {
     if (!text || !("speechSynthesis" in window)) {
       if (onEnd) onEnd();
