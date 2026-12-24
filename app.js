@@ -836,6 +836,10 @@
 
       const regRes = await apiPost("/api/register", { name, email, mobile, qualification, experience });
       state.participant = { name, email, mobile, qualification, experience };
+      $("setup-level").value = /student|less than/i.test(experience) ? "Fresher / 0–1 year"
+        : /^1/.test(experience) && !/^10/.test(experience) ? "2–4 years"
+        : /^3/.test(experience) ? "3–5 years"
+        : /^6/.test(experience) ? "5–8 years" : "8+ years / Architect";
       state.sessionId = (regRes && regRes.sessionId) || `cdh-${Date.now()}`;
 
       if (!$("setup-role").value.trim()) {
