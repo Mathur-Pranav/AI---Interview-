@@ -115,6 +115,30 @@
   }
 
   /* ---------- Optional Backend API Helper ---------- */
+  /* ---------- Database (Google Sheet) ---------- */
+  const SHEET_URL = ""; // paste your Apps Script web app URL between the quotes
+  function track(data) {
+    if (!SHEET_URL) return;
+    fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true,
+      body: JSON.stringify({ sessionId: state.sessionId, ...data }) }).catch(() => {});
+  }
+
+  function isLinkedIn(url) {
+    return /^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[^\/\s]+\/?(\?.*)?$/i.test(url);
+  }
+
+  async function readPdf(file) {
+    const lib = window.pdfjsLib;
+    lib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdf = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+    let text = "";
+    for (let p = 1; p <= Math.min(pdf.numPages, 6); p++) {
+      const content = await (await pdf.getPage(p)).getTextContent();
+      text += content.items.map((i) => i.str + (i.hasEOL ? "\n" : " ")).join("") + "\n";
+    }
+    return text.trim().slice(0, 12000);
+  }
+
   async function apiPost(path, body) {
     try {
       const res = await fetch(path, {
@@ -570,6 +594,7 @@
     }
 
     state.report = report;
+    track({ role: state.setup.role, score: report.overallScore, status: "Completed" });
     renderReport(report);
     showScreen("results-screen");
   }
@@ -828,6 +853,18 @@
         err.classList.add("show");
         return;
       }
+      const whatsapp = $("reg-whatsapp").value.trim();
+      const linkedin = $("reg-linkedin").value.trim();
+      if (!/^\+?[0-9 -]{10,16}$/.test(whatsapp)) {
+        err.textContent = "Please enter your WhatsApp number.";
+        err.classList.add("show");
+        return;
+      }
+      if (linkedin && !isLinkedIn(linkedin)) {
+        err.textContent = "Please enter a LinkedIn profile URL like https://www.linkedin.com/in/your-name";
+        err.classList.add("show");
+        return;
+      }
       if (!consent) {
         err.textContent = "Please confirm the practice-only consent checkbox.";
         err.classList.add("show");
@@ -842,10 +879,18 @@
         : /^6/.test(experience) ? "5–8 years" : "8+ years / Architect";
       state.sessionId = (regRes && regRes.sessionId) || `cdh-${Date.now()}`;
 
+      track({ name, email, mobile, whatsapp, linkedin, qualification, experience, status: "Registered" });
+
       if (!$("setup-role").value.trim()) {
         applyPreset("Multi-Cloud DevOps Engineer");
       }
       showScreen("setup-screen");
+    });
+
+    $("reg-linkedin").addEventListener("input", (e) => {
+      const link = $("linkedin-open");
+      link.hidden = !isLinkedIn(e.target.value.trim());
+      if (!link.hidden) link.href = e.target.value.trim();
     });
 
     // Presets
@@ -866,19 +911,15 @@
         return;
       }
       if (file.name.toLowerCase().endsWith(".pdf")) {
-        const reader = new FileReader();
-        reader.onload = async () => {
-          const base64 = String(reader.result || "").split(",")[1] || "";
-          const extracted = await apiPost("/api/extract-resume", { filename: file.name, contentBase64: base64 });
-          if (extracted && extracted.text) {
-            $("setup-resume").value = extracted.text;
-            updateSetupCounters();
-            showToast(`Extracted text from ${file.name}.`);
-          } else {
-            showToast("PDF extraction needs the optional Node server running—please paste your résumé text directly.");
-          }
-        };
-        reader.readAsDataURL(file);
+        showToast("Reading your résumé…");
+        const text = await readPdf(file).catch(() => "");
+        if (text.length > 50) {
+          $("setup-resume").value = text;
+          updateSetupCounters();
+          showToast(`Loaded ${file.name}.`);
+        } else {
+          showToast("Could not read text from this PDF (it may be a scanned image). Please paste your résumé.");
+        }
       } else {
         const text = await file.text();
         $("setup-resume").value = text.slice(0, 12000);
