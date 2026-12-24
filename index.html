@@ -570,6 +570,15 @@
                   <label for="reg-mobile">Mobile number</label>
                   <input id="reg-mobile" name="mobile" type="tel" placeholder="+91 98765 43210" required />
                 </div>
+              <div class="field">
+                <label for="reg-whatsapp">WhatsApp number *</label>
+                <input id="reg-whatsapp" type="tel" placeholder="+91 98765 43210" required />
+              </div>
+              <div class="field">
+                <label for="reg-linkedin">LinkedIn profile URL (optional)</label>
+                <input id="reg-linkedin" type="url" placeholder="https://www.linkedin.com/in/your-name" />
+                <a id="linkedin-open" target="_blank" rel="noopener" hidden>Open my LinkedIn profile to check it</a>
+              </div>
                 <div class="field">
                   <label for="reg-qual">Highest qualification</label>
                   <select id="reg-qual" name="qualification" required>
@@ -606,7 +615,7 @@
                   <label class="consent-row">
                     <input id="reg-consent" type="checkbox" required />
                     <span>I understand this is an AI mock interview practice tool for coaching feedback only (not an employment decision), and my camera remains a private local preview.</span>
-                  </label>
+                   I also agree that my name, contact numbers, LinkedIn URL, interview date and score are saved by Cloud DevOps Hub.</label>
                 </div>
 
                 <div class="field full">
@@ -1027,6 +1036,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="./engine.js"></script>
   <script src="./app.js"></script>
 </body>
