@@ -173,7 +173,6 @@
       null
     );
   }
-
   function speakText(text, onEnd) {
     if (!text || !("speechSynthesis" in window)) {
       if (onEnd) onEnd();
