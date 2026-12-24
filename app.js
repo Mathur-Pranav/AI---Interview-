@@ -159,7 +159,7 @@
     if (!("speechSynthesis" in window)) return null;
     const voices = window.speechSynthesis.getVoices() || [];
     const lang = state.voiceAccent === "indian" ? /en[-_]IN/i : /en[-_]US/i;
-    const female = /female|heera|neerja|veena|zira|samantha|aria|jenny/i;
+    const female = /female|google us english|heera|neerja|veena|zira|samantha|aria|jenny/i;
     return (
       voices.find((v) => lang.test(v.lang) && female.test(v.name)) ||
       voices.find((v) => /^en/i.test(v.lang) && female.test(v.name)) ||
@@ -527,7 +527,7 @@
           hint: probe.hint,
           isProbe: true
         });
-        showToast("Aarav is asking an adaptive follow-up to strengthen your evidence.");
+        showToast("Riya is asking an adaptive follow-up to strengthen your evidence.");
       }
     }
 
@@ -920,7 +920,7 @@
     });
     $("preview-voice-btn").addEventListener("click", () => {
       state.voiceAccent = $("voice-select").value;
-      speakText("Hello, I'm Aarav from Cloud DevOps Hub. Let's walk through your Multi-Cloud and DevOps experience.");
+      speakText("Hello, I'm Riya from Cloud DevOps Hub. Let's walk through your Multi-Cloud and DevOps experience.");
     });
     $("start-interview-btn").addEventListener("click", launchInterview);
 
