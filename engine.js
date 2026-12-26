@@ -223,134 +223,48 @@
       selected.push(obj);
     };
 
-    // Round 1 (5): Foundations, Role Fit & Résumé Walkthrough
-    pushUnique({
-      round: 1,
-      skill: "Role Fit & Experience",
-      text: `Give me a concise 60-second introduction focused on your most relevant Cloud and DevOps work for this ${roleLabel} role.`,
-      hint: "Lead with your years/projects, core cloud stack, one standout production impact with a metric, and why this role matches your trajectory."
-    });
-
-    pushUnique({
-      round: 1,
-      skill: overlap[0] ? overlap[0].label : "Core Project Walkthrough",
-      text: `Walk me through the strongest ${overlap[0] ? overlap[0].label : "Cloud/DevOps"} project on your résumé. What problem existed before you started, and what did you personally build?`,
-      hint: "Use STAR: Situation (scale/pain), Task (your ownership), Action (tools & architecture), Result (measurable before-vs-after)."
-    });
-
-    // Questions taken from the candidate's own résumé lines
-    String(resume || "")
+    // Questions 1-5: from the candidate's resume
+    const hint = "Explain your own part, the tools you used and a measurable result.";
+    const lines = String(resume || "")
       .split(/\n|•|(?<=\.)\s+/)
       .map((l) => l.trim())
-      .filter((l) => l.length > 30 && /\b(built|deployed|automated|managed|designed|implemented|migrated|created|configured|reduced|developed)\b/i.test(l))
-      .slice(0, 3)
-      .forEach((line, n) => pushUnique({
-        round: 1,
-        skill: `Your résumé ${n + 1}`,
-        text: `Your résumé says: “${line.slice(0, 160)}”. Explain what you did, which tools you used and what the result was.`,
-        hint: "Explain your own part, the tools and a measurable result."
-      }));
-
-    for (const s of topSkills.slice(0, 3)) {
-      pushUnique({
-        round: 1,
-        skill: s.label,
-        text: qByKey[s.key] || `Explain a practical production use case where you applied ${s.label}.`,
-        hint: `Anchor your answer in real commands, architecture choices, and one failure mode or metric for ${s.label}.`
-      });
-    }
-
-    // Round 2 (5): Deep Technical Execution & Adaptive Evidence Probes
-    for (const s of topSkills.slice(3, 8)) {
-      pushUnique({
-        round: 2,
-        skill: s.label,
-        text: qByKey[s.key] || `How do you design, monitor, and troubleshoot ${s.label} in production?`,
-        hint: `Name your exact implementation steps, how you verify correctness, and one measurable impact.`
-      });
-    }
-
-    const fallbackPool = [
-      { key: "kubernetes", skill: "Kubernetes & Helm", text: qByKey.kubernetes },
-      { key: "terraform", skill: "Terraform & IaC", text: qByKey.terraform },
-      { key: "cicd", skill: "CI/CD Pipelines", text: qByKey.cicd },
-      { key: "linux", skill: "Linux & Shell Scripting", text: qByKey.linux },
-      { key: "observability", skill: "Prometheus, Grafana & SRE", text: qByKey.observability },
-      { key: "devsecops", skill: "DevSecOps & Security", text: qByKey.devsecops },
-      { key: "networking", skill: "Networking & Load Balancing", text: qByKey.networking },
-      { key: "finops", skill: "Cost Optimization / FinOps", text: qByKey.finops }
+      .filter((l) => l.length > 30);
+    const action = /\b(built|deployed|automated|managed|designed|implemented|migrated|created|configured|reduced|developed)\b/i;
+    const picked = lines.filter((l) => action.test(l)).concat(lines.filter((l) => !action.test(l))).slice(0, 3);
+    const resumeQuestions = [
+      `Introduce yourself using your résumé, focusing on the work most relevant to this ${roleLabel} role.`,
+      ...picked.map((l) => `Your résumé says: “${l.slice(0, 160)}”. Explain what you did, which tools you used and what the result was.`),
+      ...resumeSkills.map((k) => `Your résumé mentions ${k.label}. Where did you use it, and what did you personally do?`),
+      "Which project on your résumé are you most proud of, and why?",
+      "What was the hardest problem in a project on your résumé, and how did you solve it?",
+      "Which tool on your résumé do you know best? Give a real example of using it.",
+      "What would you improve if you rebuilt one of your résumé projects today?"
     ];
+    resumeQuestions.slice(0, 5).forEach((text, n) =>
+      pushUnique({ round: 1, skill: `Résumé ${n + 1}`, text, hint }));
 
-    for (const item of fallbackPool) {
-      if (selected.length >= 10) break;
-      pushUnique({
-        round: 2,
-        skill: item.skill,
-        text: item.text,
-        hint: "Explain your diagnostic order, exact tooling, and what prevents recurrence."
-      });
-    }
-
-    // Round 3 (5): Troubleshooting, Gaps, Collaboration & Ownership
-    if (gaps[0]) {
-      pushUnique({
-        round: 3,
-        skill: `${gaps[0].label} (JD Priority Gap)`,
-        text: `The job description highlights ${gaps[0].label}, which appears lightly on your résumé. How would you ramp up and deliver safely with it in your first 30 days?`,
-        hint: "Be honest about current exposure, connect adjacent skills you already know, and outline a concrete hands-on learning + sandbox validation plan."
-      });
-    }
-
-    pushUnique({
-      round: 3,
-      skill: "Incident Response & Post-Mortem",
-      text: `Tell me about a real outage, broken deployment, or misconfiguration you encountered. How did you stabilize production, communicate status, and eliminate the root cause?`,
-      hint: "Cover blast radius, mitigation speed, stakeholder updates, blameless RCA, and the exact guardrail added afterward."
-    });
-
-    pushUnique({
-      round: 3,
-      skill: "Security & Reliability Trade-off",
-      text: `Describe a time a developer pushed to skip a security scan, approval gate, or resource limit to meet a deadline. How did you handle that conversation?`,
-      hint: "Show pragmatic engineering judgment: quantify risk, propose a fast safe alternative, and document temporary exceptions."
-    });
-
-    pushUnique({
-      round: 3,
-      skill: "Automation & Scale",
-      text: `What repetitive manual operational task did you automate that saved meaningful engineering hours or eliminated human error?`,
-      hint: "Name the before-state pain, the script/pipeline/tool you built, and the hours or error rate saved."
-    });
-
-    pushUnique({
-      round: 3,
-      skill: "Day-1 Readiness",
-      text: `Looking at this ${roleLabel} (${experience || "target level"}) role, what single infrastructure improvement would you inspect during your first two weeks?`,
-      hint: "Connect observability, CI/CD lead time, IAM hygiene, or cloud cost visibility into a practical 14-day audit."
-    });
-
-    for (const item of fallbackPool) {
-      if (selected.length >= 15) break;
-      pushUnique({
-        round: 3,
-        skill: item.skill,
-        text: item.text,
-        hint: "Show structured thinking, ownership, and measurable impact."
-      });
-    }
-
-    const levelText = {
-      junior: {
-        "Incident Response & Post-Mortem": "Tell me about an error you faced in a lab or college project. How did you find and fix it?",
-        "Security & Reliability Trade-off": "If a teammate asked you to skip testing to finish faster, what would you do?",
-        "Automation & Scale": "What small task have you automated, or would like to automate, with a script?"
-      },
-      senior: {
-        "Incident Response & Post-Mortem": "Describe a major production incident you led. How did you coordinate teams and prevent it from happening again?",
-        "Security & Reliability Trade-off": "How have you balanced delivery speed against security and reliability across teams?",
-        "Automation & Scale": "Which platform or automation strategy have you led, and what business impact did it have?"
-      }
+    // Questions 6-15: top 10 for the chosen designation
+    const TOP10 = {
+      devops: ["cicd", "docker", "kubernetes", "terraform", "linux", "git", "aws", "ansible", "observability", "devsecops"],
+      cloud: ["aws", "azure", "gcp", "networking", "terraform", "linux", "docker", "kubernetes", "finops", "observability"],
+      sre: ["observability", "linux", "kubernetes", "networking", "cicd", "terraform", "docker", "aws", "aiops", "finops"],
+      devsecops: ["devsecops", "cicd", "docker", "kubernetes", "aws", "networking", "terraform", "linux", "git", "observability"],
+      architect: ["aws", "azure", "networking", "kubernetes", "terraform", "finops", "devsecops", "observability", "cicd", "gcp"]
     };
+    const track = /devsecops|security/i.test(roleLabel) ? "devsecops"
+      : /\bsre\b|reliability/i.test(roleLabel) ? "sre"
+      : /architect/i.test(roleLabel) ? "architect"
+      : /devops|platform/i.test(roleLabel) ? "devops"
+      : /cloud/i.test(roleLabel) ? "cloud" : "devops";
+    TOP10[track].forEach((key, n) => {
+      const found = SKILL_CATALOG.find((k) => k.key === key);
+      pushUnique({
+        round: n < 5 ? 2 : 3,
+        skill: found ? found.label : key,
+        text: qByKey[key],
+        hint: "Explain your steps, the exact tools and how you check the result."
+      });
+    });
 
     const questions = selected.slice(0, 15).map((q, idx) => ({
       id: `q-${idx + 1}`,
@@ -358,7 +272,7 @@
       number: idx + 1,
       round: idx < 5 ? 1 : idx < 10 ? 2 : 3,
       skill: q.skill,
-      text: (levelText[level] && levelText[level][q.skill]) || q.text,
+      text: q.text,
       hint: q.hint,
       isProbe: false
     }));
