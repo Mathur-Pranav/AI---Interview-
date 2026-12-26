@@ -154,7 +154,13 @@
   }
 
   /* ---------- Voice / TTS ---------- */
+  let speechRequest = 0; // lets a newer request cancel one still waiting for voices
+
+  // Voices load asynchronously: ask early so they are ready by the first click.
+  if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+
   function stopSpeaking() {
+    speechRequest++;
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -183,21 +189,39 @@
     if (!("speechSynthesis" in window)) return null;
     const voices = window.speechSynthesis.getVoices() || [];
     const lang = state.voiceAccent === "indian" ? /en[-_]IN/i : /en[-_]US/i;
-    const female = /female|google us english|heera|neerja|veena|zira|samantha|aria|jenny/i;
+    const female = /female|google us english|heera|neerja|veena|zira|samantha|aria|jenny|isha|ava|allison|susan|karen|moira|tessa/i;
+    // Never fall back to a voice known to be male.
+    const male = /\bmale\b|ravi|prabhat|hemant|rishi|david|mark|guy|alex|fred|daniel|george/i;
     return (
       voices.find((v) => lang.test(v.lang) && female.test(v.name)) ||
       voices.find((v) => /^en/i.test(v.lang) && female.test(v.name)) ||
-      voices.find((v) => lang.test(v.lang)) ||
+      voices.find((v) => lang.test(v.lang) && !male.test(v.name)) ||
       null
     );
   }
   
-  function speakText(text, onEnd) {
+  function speakText(text, onEnd, voicesWaited) {
     if (!text || !("speechSynthesis" in window)) {
       if (onEnd) onEnd();
       return;
     }
     stopSpeaking();
+
+    const synth = window.speechSynthesis;
+    if (!voicesWaited && !synth.getVoices().length) {
+      const request = speechRequest;
+      let done = false;
+      const resume = () => {
+        if (done) return;
+        done = true;
+        synth.removeEventListener?.("voiceschanged", resume);
+        if (request === speechRequest) speakText(text, onEnd, true);
+      };
+      synth.addEventListener?.("voiceschanged", resume);
+      setTimeout(resume, 1500); // some browsers never fire the event
+      return;
+    }
+
     const utter = new SpeechSynthesisUtterance(text);
     const voice = pickBrowserVoice();
     if (voice) utter.voice = voice;
