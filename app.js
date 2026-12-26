@@ -116,7 +116,7 @@
 
   /* ---------- Optional Backend API Helper ---------- */
   /* ---------- Database (Google Sheet) ---------- */
-  const SHEET_URL = ""; // paste your Apps Script web app URL between the quotes
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbxMeK-VgQce-aJ-TqXTfni0UgWWNOB4JKsPeXvt0NgjbGVuNzoW55oTR4dkoI264pB8uQ/exec"; // paste your Apps Script web app URL between the quotes
   function track(data) {
     if (!SHEET_URL) return;
     fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true,
